@@ -235,7 +235,7 @@ body.movingUI #extensionTopBar {
   border: none;
   background-image: url("/img/down-arrow.svg");
   background-repeat: no-repeat;
-  background-position: right 6px center;
+  background-position: right 4px center;
   background-size: 5px 5px;
   padding-right: 12px;
 }
@@ -265,7 +265,7 @@ body #extensionTopBar {
   height: auto;
   min-height: var(--bottomFormBlockSize);
   align-content: flex-start;
-  align-items: center;
+  /* align-items: center; */
   padding-block: 0px;
   row-gap: 6px;
   transition:
@@ -282,6 +282,7 @@ body #extensionTopBarChatName {
   min-width: 0;
   width: auto;
   flex: 1 1 5em;
+  font-size: 13px;
 }
 
 body #extensionTopBarSearchInput {
