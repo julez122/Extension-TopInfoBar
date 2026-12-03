@@ -21,13 +21,13 @@ body #sheld.flexPatch #chat {
   align-items: center;
   width: 100%;
   border: 1px solid var(--SmartThemeBorderColor);
-  background-color: var(--SmartThemeBlurTintColor);
+  background-color: var(--SmartThemeChatTintColor);
   backdrop-filter: blur(var(--SmartThemeBlurStrength));
-  height: calc(var(--bottomFormBlockSize) * 0.75);
+  height: auto;
   padding: 0 10px;
-  gap: 10px;
+  gap: 5px;
   margin-top: -1px;
-  font-size: calc(var(--mainFontSize) * 0.9);
+  font-size: calc(var(--mainFontSize) * 0.7);
   border-radius: 0 0 10px 10px;
 }
 
@@ -39,6 +39,20 @@ body #sheld.flexPatch #chat {
 #extensionSideBar.visible,
 #extensionConnectionProfiles.visible {
   display: flex;
+}
+
+#extensionConnectionProfiles.visible {
+  display: flex;
+  border-left: 1px solid
+    var(
+      --SmartThemeBorderColor40,
+      color-mix(in srgb, var(--SmartThemeBorderColor) 40%, transparent)
+    ) !important;
+  border-right: 1px solid
+    var(
+      --SmartThemeBorderColor40,
+      color-mix(in srgb, var(--SmartThemeBorderColor) 40%, transparent)
+    ) !important;
 }
 
 body.reduced-motion #extensionSideBar {
@@ -66,11 +80,21 @@ body.reduced-motion #extensionSideBar {
   position: absolute;
 }
 
+#extensionSideBar .dragClose {
+  font-size: 12px;
+  opacity: var(--opacity-30, 0.3);
+  color: var(
+    --SmartThemeBodyColor50,
+    color-mix(in srgb, var(--SmartThemeBodyColor) 50%, transparent)
+  );
+  padding: 3px 0px;
+}
+
 #extensionSideBar #extensionSideBarContainer .sideBarItem {
   display: flex;
   flex-direction: column;
   transition: filter 0.2s;
-  padding: 5px 10px;
+  padding: 10px 15px;
   border-radius: 10px;
   cursor: pointer;
   gap: 2px;
@@ -78,7 +102,9 @@ body.reduced-motion #extensionSideBar {
 }
 
 #extensionSideBar #extensionSideBarContainer .sideBarItem.selected {
-  background-color: var(--cobalt30a);
+  background-color: transparent !important;
+  border-color: #852e54;
+  opacity: 1;
 }
 
 #extensionSideBar #extensionSideBarContainer .sideBarItem:hover {
@@ -90,7 +116,9 @@ body.reduced-motion #extensionSideBar {
   flex-direction: row;
   justify-content: space-between;
   align-items: baseline;
-  font-size: calc(var(--mainFontSize) * 0.9);
+  font-size: 14px;
+  opacity: var(--opacity-50, 0.5);
+  font-weight: 500;
 }
 
 #extensionSideBar
@@ -98,7 +126,7 @@ body.reduced-motion #extensionSideBar {
   .sideBarItem
   .chatNameContainer
   .chatName {
-  white-space: nowrap;
+  white-space: normal;
   text-overflow: ellipsis;
   overflow: hidden;
 }
@@ -107,12 +135,14 @@ body.reduced-motion #extensionSideBar {
   #extensionSideBarContainer
   .sideBarItem
   .chatMessageContainer {
-  display: flex;
-  flex-direction: row;
+  display: block;
+  /* flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  gap: 5px;
-  font-size: calc(var(--mainFontSize) * 0.8);
+  gap: 5px; */
+  font-size: calc(var(--mainFontSize) * 0.7);
+  padding: 10px 0px;
+  margin: 0;
 }
 
 #extensionSideBar
@@ -120,9 +150,24 @@ body.reduced-motion #extensionSideBar {
   .sideBarItem
   .chatMessageContainer
   .chatMessage {
-  white-space: nowrap;
+  white-space: break-spaces;
   text-overflow: ellipsis;
   overflow: hidden;
+  text-wrap: balance;
+  font-family: "Noto Sans";
+  font-weight: normal;
+  font-size: 10px;
+  text-align: justify;
+  border: 1px dashed var(--SmartThemeBorderColor);
+  padding: 8px 10px;
+  border-radius: 5px;
+  backdrop-filter: brightness(1.2);
+  line-height: 1.6;
+}
+
+.chatNameContainer .chatDate {
+  color: var(--SmartThemeBodyColor);
+  opacity: 1;
 }
 
 #extensionSideBar #extensionSideBarContainer .sideBarItem .chatStats {
@@ -131,6 +176,7 @@ body.reduced-motion #extensionSideBar {
   justify-content: flex-end;
   align-items: baseline;
   gap: 5px;
+  margin-top: 0px;
 }
 
 #extensionSideBar
@@ -176,6 +222,48 @@ body.reduced-motion #extensionSideBar {
   opacity: 0.5;
 }
 
+#extensionTopBarCloseChat {
+  color: var(--custom-color-red, rgb(251, 44, 54));
+  opacity: var(--opacity-70, 0.7);
+}
+
+#extensionTopBarDeleteChat {
+  color: var(--ivory, #dcdcd2);
+}
+
+#extensionTopBarNewChat {
+  color: var(--color-green-200, oklch(92.5% 0.084 155.995));
+  opacity: var(--opacity-50, 0.5);
+}
+
+#extensionTopBarChatManager {
+  color: rgb(219 219 173);
+  opacity: var(--opacity-65, 0.65);
+}
+
+#extensionTopBarRenameChat {
+  color: var(--color-yellow-400, oklch(85.2% 0.199 91.936));
+  opacity: var(--opacity-75, 0.75);
+}
+#extensionTopBarRenameChat.not-in-chat {
+  color: var(--color-yellow-400, oklch(85.2% 0.199 91.936));
+}
+
+#extensionTopBarToggleConnectionProfiles {
+  color: var(--custom-color-grey, #808080);
+  opacity: var(--opacity-70, 0.7);
+}
+
+#extensionTopBarToggleSidebar {
+  color: var(--organizer-menu-color, #66bd97);
+  opacity: var(--opacity-65, 0.65);
+}
+
+#extensionConnectionProfilesIcon {
+  color: var(--custom-color-green, #00ff00);
+  opacity: var(--opacity-70, 0.7);
+}
+
 body.movingUI #extensionTopBar {
   padding-right: 30px;
 }
@@ -187,7 +275,8 @@ body.movingUI #extensionTopBar {
   white-space: nowrap;
   text-overflow: ellipsis;
   overflow: hidden;
-  font-size: calc(var(--mainFontSize) * 0.85);
+  font-size: 10px;
+  font-family: var(--inconsolata, "Noto Sans mono", monospace);
 }
 
 #extensionConnectionProfilesStatus ~ .null-icon {
@@ -199,16 +288,26 @@ body.movingUI #extensionTopBar {
   opacity: 0.8;
 }
 
+#extensionConnectionProfiles > svg {
+  height: 12px;
+  width: 12px;
+  fill: #8683ab;
+  opacity: 1 !important;
+}
+
 #extensionConnectionProfilesStatus.offline {
   font-style: italic;
   opacity: 0.5;
+  font-family: "Noto Sans";
+  font-size: 10px;
+  text-align: end;
 }
 
 #extensionConnectionProfilesSelect {
   flex: 1;
   cursor: pointer;
-  overflow-x: hidden;
-  white-space: nowrap;
+  overflow: auto;
+  white-space: normal;
   text-overflow: ellipsis;
   width: 100%;
   opacity: 0.8;
@@ -219,8 +318,11 @@ body.movingUI #extensionTopBar {
   background-position: right 6px center;
   background-size: 8px 5px;
   margin: 0;
-  font-size: calc(var(--mainFontSize) * 0.9);
+  font-size: calc(var(--mainFontSize) * 0.7);
   padding-right: 20px;
+  text-wrap: auto;
+  height: 100%;
+  display: block;
 }
 
 #extensionTopBarChatName {
@@ -303,10 +405,10 @@ body #sheld.top-info-bar-fixed-space {
     height: auto;
     min-height: 0;
     padding: 4px 8px;
-    gap: 8px;
+    gap: 7px;
     overflow-x: auto;
     overflow-y: hidden;
-    scrollbar-width: thin;
+    scrollbar-width: none;
     overscroll-behavior: contain;
     touch-action: pan-x pinch-zoom;
     background-color: rgba(0, 0, 0, 0.3);
@@ -317,17 +419,27 @@ body #sheld.top-info-bar-fixed-space {
   }
 
   body #extensionTopBarChatName {
-    flex: 0 0 5em;
-    width: 5em;
+    flex: 0 0 6em;
+    width: 6em;
     margin-block: 0;
-    font-size: 13px;
+    font-size: 12px;
   }
 
   body #extensionTopBarSearchInput {
-    flex: 0 0 7em;
-    width: 7em;
+    flex: 0 0 6em;
+    width: 6em;
     max-width: none;
     margin-block: 0;
-    font-size: 13px;
+    font-size: 12px;
+    padding-left: 5px;
+    outline: 1px solid var(--SmartThemeBorderColor);
+  }
+
+  body #extensionTopBarChatName:hover,
+  body #extensionTopBarSearchInput:hover,
+  body #extensionConnectionProfilesSelect:hover {
+    outline: 1px solid var(--SmartThemeBodyColor);
+    box-shadow: -1px 0px 5px 1px currentColor;
+    color: currentColor;
   }
 }

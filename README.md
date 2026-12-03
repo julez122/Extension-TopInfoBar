@@ -6,6 +6,7 @@
 - **Fix:** Removed the `padding-block` that gave the top bar on desktop an unnecessary height. Made the `font-size` on mobile smaller.
 - **Fix:** Reduced the dropdown arrow size and spacing, and added a translucent background to the horizontally scrollable top bar on smaller screens.
 - **Fix:** Fixed desktop layout by centering the chat name and giving the chevron more space.
+- **Change:** Changed the colors of the top info bar icons, the connection drawers height now fits the connection profile name and messages in the side bar aren't truncated to one sentence anymore but display the full message. Also includes other various other CSS changes.
 
 ---
 
