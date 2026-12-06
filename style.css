@@ -1,3 +1,18 @@
+:root {
+  --tib-mobile-bg-color: rgba(0, 0, 0, 0.3);
+  --tib-sidebar-icon: #5e8fb5;
+  --tib-chatdate-color: #ff0080;
+  --tib-rename-icon:  rgb(253, 199, 0);
+  --tib-delete-chat-icon: #dcdcd2;
+  --tib-close-chat-icon: rgb(251, 44, 54);
+  --tib-new-chat-icon: rgb(185, 248, 207);
+  --tib-connection-icon: #808080;
+  --tib-chat-manager-icon: rgb(219 219 173);
+  --tib-connection-profiles-icon: #00ff00;
+  --tib-sidebar-active-border: #852e54;
+  --tib-connection-profile-icon: #8683ab;
+}
+
 body #sheld.flexPatch {
   display: flex;
   flex-direction: column;
@@ -103,7 +118,7 @@ body.reduced-motion #extensionSideBar {
 
 #extensionSideBar #extensionSideBarContainer .sideBarItem.selected {
   background-color: transparent !important;
-  border-color: #852e54;
+  border-color: var(--tib-sidebar-active-border, #852e54);
   opacity: 1;
 }
 
@@ -164,10 +179,23 @@ body.reduced-motion #extensionSideBar {
   backdrop-filter: brightness(1.2);
   line-height: 1.6;
 }
-
-.chatNameContainer .chatDate {
-  color: var(--SmartThemeBodyColor);
-  opacity: 1;
+#extensionSideBarContainer .chatNameContainer .chatDate {
+  color: var(--tib-chatdate-color, #ff0080) !important;
+  opacity: var(--opacity-80, 0.8);
+  outline: 1px dashed currentColor;
+  padding: 3px;
+  box-shadow:
+    0 0 4px 0px var(--tib-chatdate-color, #ff0080),
+    1px 1px 0px var(--color-black, #000000);
+  background-color: color-mix(
+    in srgb,
+    var(--tib-chatdate-color, #ff0080) 30%,
+    transparent
+  );
+  border-radius: 8px;
+  position: relative;
+  top: -2px;
+  right: -7px;
 }
 
 #extensionSideBar #extensionSideBarContainer .sideBarItem .chatStats {
@@ -219,48 +247,48 @@ body.reduced-motion #extensionSideBar {
 }
 
 #extensionTopBar .not-in-chat {
-  opacity: 0.5;
+  opacity: var(--opacity-50, 0.5);
 }
 
 #extensionTopBarCloseChat {
-  color: var(--custom-color-red, rgb(251, 44, 54));
+  color: var(--tib-close-chat-icon, rgb(251, 44, 54));
   opacity: var(--opacity-70, 0.7);
 }
 
 #extensionTopBarDeleteChat {
-  color: var(--ivory, #dcdcd2);
+  color: var(--tib-delete-chat-icon, #dcdcd2);
 }
 
 #extensionTopBarNewChat {
-  color: var(--color-green-200, oklch(92.5% 0.084 155.995));
+  color: var(--tib-new-chat-icon, rgb(185, 248, 207));
   opacity: var(--opacity-50, 0.5);
 }
 
 #extensionTopBarChatManager {
-  color: rgb(219 219 173);
+  color: var(--tib-chat-manager-icon, rgb(219 219 173));
   opacity: var(--opacity-65, 0.65);
 }
 
 #extensionTopBarRenameChat {
-  color: var(--color-yellow-400, oklch(85.2% 0.199 91.936));
+  color: var(--tib-rename-icon, rgb(253, 199, 0));
   opacity: var(--opacity-75, 0.75);
 }
 #extensionTopBarRenameChat.not-in-chat {
-  color: var(--color-yellow-400, oklch(85.2% 0.199 91.936));
+  color: var(--tib-rename-icon, rgb(253, 199, 0));
 }
 
 #extensionTopBarToggleConnectionProfiles {
-  color: var(--custom-color-grey, #808080);
+  color: var(--tib-connection-icon, #808080);
   opacity: var(--opacity-70, 0.7);
 }
 
 #extensionTopBarToggleSidebar {
-  color: var(--organizer-menu-color, #66bd97);
+  color: var(--tib-sidebar-icon, #5e8fb5);
   opacity: var(--opacity-65, 0.65);
 }
 
 #extensionConnectionProfilesIcon {
-  color: var(--custom-color-green, #00ff00);
+  color: var(--tib-connection-profiles-icon, #00ff00);
   opacity: var(--opacity-70, 0.7);
 }
 
@@ -291,7 +319,7 @@ body.movingUI #extensionTopBar {
 #extensionConnectionProfiles > svg {
   height: 12px;
   width: 12px;
-  fill: #8683ab;
+  fill: var(--tib-connection-profile-icon, #8683ab);
   opacity: 1 !important;
 }
 
@@ -411,7 +439,7 @@ body #sheld.top-info-bar-fixed-space {
     scrollbar-width: none;
     overscroll-behavior: contain;
     touch-action: pan-x pinch-zoom;
-    background-color: rgba(0, 0, 0, 0.3);
+    background-color: var(--tib-mobile-bg-color, rgba(0, 0, 0, 0.3));
   }
 
   body #extensionTopBar > .right_menu_button {
